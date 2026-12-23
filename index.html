@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens Design Hotel demo</title>
+<meta name="claude:search" content="A premium demo concept website for a small mountain design hotel in Stepantsminda, Georgia, facing Mount Kazbek, built around the hotel's own photography. Full-screen photo opening, a reserve button that stays in view, interiors, rooms, breakfast, guest scores, the local area, services and house rules, with links to reserve on Booking.com, in English, Georgian and Russian with a language switch. Snow white, basalt and larch with a Bodoni display face and a geometric sans. Also a luxury hotel website mock-up or pitch demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400&family=Noto+Serif+Georgian:wght@400&family=Noto+Sans+Georgian:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/facade-mountains.jpg">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f3,#141413);
+--ink:light-dark(#23211f,#ecebe7);
+--soft:light-dark(#6b6862,#a5a29b);
+--hair:light-dark(#dedbd4,#2e2c29);
+--larch:light-dark(#8a6a4a,#c4a37f);
+--glacier:light-dark(#ebeeee,#1c1e1e);
+--basalt:#1e1f1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bodoni Moda","Playfair Display","Noto Serif Georgian",Didot,Georgia,serif;font-weight:400;margin:0;line-height:1.06}
+h1{font-size:clamp(46px,6.6vw,96px);letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.2vw,58px);letter-spacing:-.01em}
+h3{font-size:clamp(24px,2.2vw,30px)}
+p{margin:0}
+a{color:inherit}
+b,strong{font-weight:500}
+img{display:block;max-width:100%;height:auto}
+.pad{padding-inline:max(6vw,20px)}
+.wrap{max-width:1280px;margin-inline:auto}
+.sec{padding-block:clamp(80px,11vw,170px)}
+.demo{background:var(--basalt);color:#cfccc6;font-size:13px;text-align:center;padding:8px 20px}
+.link{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 4px;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 28px;text-decoration:none;font-weight:400;border:1px solid currentColor;transition:background .3s,color .3s}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.snow{background:#f7f6f3;color:#1e1f1e;border-color:#f7f6f3}
+a:focus-visible{outline:1px solid var(--larch);outline-offset:6px}
+.ph{overflow:hidden;background:#2b2a28}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;margin-bottom:-84px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+header.top.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--hair)}
+header.top .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+header.top ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+header.top ul a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
+header.top ul a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.wordmark{text-decoration:none;text-align:center;line-height:1}
+.wordmark b{display:block;font:400 34px/1 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif;letter-spacing:.02em}
+.wordmark span{display:block;font-size:11px;margin-top:5px;opacity:.85;letter-spacing:.06em}
+header.top .r{justify-self:end;display:flex;align-items:center;gap:22px}
+header.top .r .btn{min-height:44px;padding:9px 22px;border-color:currentColor}
+header.top.solid .r .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:min(100svh,1000px);min-height:640px;color:#fff;overflow:hidden;background:#3c4250}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.5) 0%,rgba(12,12,14,0) 24%,rgba(12,12,14,0) 45%,rgba(12,12,14,.72) 100%)}
+.htext{position:absolute;left:0;right:0;bottom:clamp(36px,6vw,80px);z-index:2}
+.htext .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.htext p{font-size:19px;max-width:28em;margin:20px 0 30px;opacity:.94}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.facts b{display:block;font:400 34px/1 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif}
+.facts span{font-size:13px;opacity:.88}
+@media(prefers-reduced-motion:no-preference){.hero img{animation:drift 22s ease-out both}@keyframes drift{from{transform:scale(1.07)}to{transform:scale(1)}}}
+
+/* intro */
+.intro{text-align:center}
+.intro h2{max-width:16em;margin-inline:auto}
+.intro p{max-width:34em;margin:30px auto 0;color:var(--soft);font-size:19px}
+
+/* interiors */
+.int{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.int .big{aspect-ratio:4/3}
+.int .side{display:grid;gap:28px}
+.int .side .ph{aspect-ratio:1/1}
+.int .txt p{color:var(--soft);margin-top:18px;max-width:28em}
+
+/* rooms */
+.rooms{background:var(--glacier)}
+.rfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.rfeat .ph{aspect-ratio:3/2}
+.rfeat p{color:var(--soft);margin-top:18px;max-width:28em}
+.rlist{margin-top:clamp(56px,7vw,96px)}
+.room{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 7em 9em;gap:24px;align-items:baseline;padding:24px 0;border-top:1px solid var(--hair)}
+.room:last-child{border-bottom:1px solid var(--hair)}
+.room p{color:var(--soft)}
+.room .g{font-size:15px}
+.room .v{font-size:15px;color:var(--larch);text-align:right}
+.rnote{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.rnote p{color:var(--soft);max-width:36em}
+@media(max-width:760px){.room{grid-template-columns:minmax(0,1fr) auto}.room p.b{grid-column:1/-1}.room .v{grid-column:1/-1;text-align:left}.room .v:empty{display:none}}
+
+/* pair */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(36px,7vw,120px);align-items:center}
+.pair .ph{aspect-ratio:3/2}
+.pair p{color:var(--soft);margin-top:18px;max-width:28em}
+
+/* breakfast */
+.bk{position:relative;color:#fff;min-height:min(92vh,820px);display:flex;align-items:end;overflow:hidden;background:#3a2c22}
+.bk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,10,.78),rgba(18,13,10,.35) 55%,rgba(18,13,10,.05))}
+.bk .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.bk p{max-width:28em;margin-top:20px;opacity:.92;font-size:18px}
+.bk ul{list-style:none;padding:0;margin:28px 0 0;display:flex;gap:10px 32px;flex-wrap:wrap;font-size:16px}
+.bk .inset{justify-self:end;width:min(100%,300px);aspect-ratio:3/4;border:6px solid #f7f6f3}
+.bk .inset img{width:100%;height:100%;object-fit:cover}
+
+/* scores */
+.scores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(36px,7vw,120px);align-items:start}
+.bigscore{font:400 clamp(120px,15vw,210px)/.8 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif;letter-spacing:-.03em;margin-top:24px}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:36px 24px}
+.cats div{border-top:1px solid var(--hair);padding-top:16px}
+.cats b{display:block;font:400 40px/1 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif}
+.cats span{font-size:14px;color:var(--soft)}
+.said{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px;margin-top:clamp(64px,8vw,110px)}
+.said h3{font-size:23px;margin-bottom:10px}
+.said p{color:var(--soft);font-size:16px}
+
+/* area */
+.area{position:relative;color:#fff;min-height:min(80vh,720px);display:flex;align-items:end;overflow:hidden;background:#3a4a35}
+.area>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,10,.78),rgba(10,14,10,0) 65%)}
+.area .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(48px,7vw,96px)}
+.area p{max-width:30em;margin-top:18px;opacity:.92}
+.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:40px;border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
+.dist span{display:block;font-size:14px;opacity:.85}
+.dist b{font:400 24px/1.25 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif}
+
+/* services + stay */
+.svc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:44px 48px;margin-top:56px}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--soft);font-size:16px}
+.stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);margin-top:clamp(72px,9vw,130px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--hair)}
+.addr{font:400 clamp(24px,2.4vw,30px)/1.35 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif;margin:22px 0 18px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.rules span{font-size:14px;color:var(--soft)}
+.rules b{display:block;font:400 25px/1.2 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif;margin-top:4px}
+
+.final{background:var(--basalt);color:#ecebe7;text-align:center}
+.final p{color:#a5a29b;margin:20px auto 34px;max-width:30em}
+footer{font-size:13px;color:var(--soft);padding-block:26px 96px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mbar{display:none}
+.kick{font-size:15px;opacity:.85;margin-bottom:14px}
+.bklink{color:#fff;margin-top:22px}
+.bk .wrap{grid-template-columns:minmax(0,1fr)}
+.sig .sighead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.sig .lede{color:var(--soft);font-size:19px;margin-top:22px;max-width:34em}
+.badge{justify-self:end;text-align:right;border-top:1px solid var(--hair);padding-top:18px;max-width:18em}
+.badge b{display:block;font:400 clamp(40px,4.6vw,64px)/1 "Bodoni Moda","Playfair Display","Noto Serif Georgian",serif;color:var(--larch)}
+.badge span{font-size:14px;color:var(--soft)}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(48px,6vw,80px)}
+.mosaic figure{margin:0}
+.mosaic figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.mosaic .ph{height:100%}
+.m1{grid-column:1/6}.m1 .ph{aspect-ratio:3/4}
+.m2{grid-column:6/9;align-self:end}.m2 .ph{aspect-ratio:3/4}
+.m3{grid-column:9/13}.m3 .ph{aspect-ratio:3/4}
+.m4{grid-column:6/13}.m4 .ph{aspect-ratio:16/9;height:auto}
+.m4 img{object-position:50% 35%}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:36px;margin-top:clamp(56px,7vw,96px)}
+.menu div{border-top:1px solid var(--hair);padding-top:18px}
+.menu h3{font-size:24px;margin-bottom:8px}
+.menu p{color:var(--soft);font-size:16px}
+@media(max-width:900px){.sig .sighead{grid-template-columns:minmax(0,1fr)}.badge{justify-self:start;text-align:left}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.m1,.m2,.m3,.m4{grid-column:auto}.m4{grid-column:1/-1}}
+
+.lang{position:relative}
+.lcur{display:inline-flex;align-items:center;gap:7px;font:400 14px/1 Jost,"Noto Sans Georgian",sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer}
+.lcur .chev{transition:transform .2s}.lcur[aria-expanded=true] .chev{transform:rotate(180deg)}
+.lmenu{position:absolute;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--hair);box-shadow:0 12px 30px rgba(0,0,0,.14);min-width:160px;z-index:40}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex;justify-content:space-between;align-items:center;width:100%;font:400 15px/1 Jost,"Noto Sans Georgian",sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer;text-align:left}
+.lmenu button:hover{background:var(--glacier)}
+.lmenu button[aria-checked=true]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--larch)}
+.lang button:focus-visible{outline:2px solid var(--larch);outline-offset:2px}
+:lang(ka) h1{font-size:clamp(38px,5.4vw,78px);line-height:1.15}
+:lang(ka) h2{line-height:1.2}:lang(ka) h1,:lang(ka) h2,:lang(ka) h3{letter-spacing:0}
+@media(max-width:900px){header.top .r .rsv{display:none}}
+
+
+@media(max-width:900px){.htext .wrap,.int,.rfeat,.pair,.bk .wrap,.scores,.stay{grid-template-columns:minmax(0,1fr)}.bk .inset{justify-self:start;width:min(60%,240px)}header.top .bar{grid-template-columns:auto 1fr}header.top ul.l{display:none}.wordmark{text-align:left}header.top .r ul{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--hair);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:14px}
+  .mbar span{font-size:14px;color:var(--soft)}.mbar b{color:var(--ink);font-weight:500}}
+@media(max-width:520px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.facts b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<p class="demo" data-t="demo">Demo concept by an independent studio, not the hotel's official site.</p>
+
+<header class="top pad" id="hdr">
+  <div class="wrap bar">
+    <ul class="l"><li><a href="#house" data-t="nHouse">The house</a></li><li><a href="#rooms" data-t="nRooms">Rooms</a></li><li><a href="#breakfast" data-t="nBk">Breakfast</a></li></ul>
+    <a class="wordmark" href="#top"><b>Lens</b><span data-t="wm">Design Hotel, Kazbegi</span></a>
+    <div class="r"><ul><li><a href="#area" data-t="nArea">The area</a></li><li><a href="#stay" data-t="nStay">Your stay</a></li></ul><div class="lang" id="lang"><button type="button" class="lcur" id="lcur" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="lcode">EN</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><ul class="lmenu" id="lmenu" role="menu" hidden><li><button type="button" role="menuitemradio" data-l="en" aria-checked="true">English</button></li><li><button type="button" role="menuitemradio" data-l="ka" aria-checked="false">ქართული</button></li><li><button type="button" role="menuitemradio" data-l="ru" aria-checked="false">Русский</button></li></ul></div><a class="btn rsv" href="https://www.booking.com/hotel/ge/lens-design.html" data-t="reserve">Reserve</a></div>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-label="Lens Design Hotel">
+  <img src="img/facade-mountains.jpg" alt="Lens Design Hotel, a stepped brick and timber building with wide balconies, below the snowy Caucasus peaks" fetchpriority="high">
+  <div class="shade"></div>
+  <div class="htext pad">
+    <div class="wrap">
+      <div>
+        <h1 data-th="h1">Face to face<br>with Kazbek</h1>
+        <p data-t="heroP">A new design hotel at the top of Stepantsminda. Timber balconies, quiet rooms and the Caucasus at the window.</p>
+        <div class="cta">
+          <a class="btn snow" href="https://www.booking.com/hotel/ge/lens-design.html" data-t="check">Check availability</a>
+          <a class="btn ghost" href="#rooms" data-t="seeRooms">See the rooms</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>9.3</b><span data-t="f1">254 guest reviews</span></div>
+        <div><b>9.7</b><span data-t="f2">for location</span></div>
+        <div><b>9.7</b><span data-t="f3">for staff</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro sec pad" aria-labelledby="i-h">
+  <div class="wrap">
+    <h2 id="i-h" data-t="introH">A house of timber, stone and glass at the edge of the Caucasus</h2>
+    <p data-t="introP">Lens rises in terraces on Gorgasali Street, so every floor steps back to give its rooms a balcony and a clear line to the mountains. Inside, reclaimed wood, dark stone and leather keep the warmth in when the weather turns.</p>
+  </div>
+</section>
+
+<section class="sec pad" id="house" style="padding-top:0" aria-labelledby="h-h">
+  <div class="wrap int">
+    <figure style="margin:0"><div class="ph big"><img src="img/lounge.jpg" alt="Lounge with a branch chandelier, leather egg chair and lounger, and tall windows onto the valley" loading="lazy"></div><figcaption class="cap" data-t="capLounge">The lounge, under a chandelier made from mountain branches.</figcaption></figure>
+    <div class="side">
+      <div class="txt">
+        <h2 id="h-h" data-t="madeH">Made from the mountain</h2>
+        <p data-t="madeP">Reclaimed timber at reception, antler and branch chandeliers, cognac leather and warm oak floors. A lodge feeling, finished with a designer's restraint.</p>
+      </div>
+      <div class="ph"><img src="img/reception.jpg" alt="Reception desk built from reclaimed timber, with dried flowers in stone vases" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms sec pad" id="rooms" aria-labelledby="r-h">
+  <div class="wrap">
+    <div class="rfeat">
+      <div>
+        <h2 id="r-h" data-t="roomsH">Rooms that open onto the view</h2>
+        <p data-t="roomsP">Floor-to-ceiling glass, a private balcony and the valley straight ahead. Every room has a private bathroom, a work desk, a minibar, a kettle, bathrobes and slippers, and is soundproofed for deep mountain sleep.</p>
+      </div>
+      <div class="ph"><img src="img/view-room.jpg" alt="Bedroom with glass doors onto a balcony with two wicker chairs and green mountains beyond" loading="lazy"></div>
+    </div>
+    <div class="rlist" id="rlist"></div>
+    <div class="rnote">
+      <p data-t="rnote">Prices and availability are live on Booking.com.</p>
+      <a class="btn solid" href="https://www.booking.com/hotel/ge/lens-design.html" data-t="prices">See prices</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec pad" aria-labelledby="ba-h">
+  <div class="wrap pair">
+    <div>
+      <h3 id="ba-h" style="font-size:clamp(32px,3.6vw,48px)" data-t="bathH">Stone, wood and hot water</h3>
+      <p data-t="bathP">Bathrooms in dark stone and slatted timber, with live-edge wooden counters and black basins. Balconies wide enough to sit out with a coffee and watch the clouds move off the peaks.</p>
+    </div>
+    <div class="ph"><img src="img/bathroom.jpg" alt="Bathroom with dark stone walls, slatted timber shower, live-edge wooden counter and black basin" loading="lazy"></div>
+  </div>
+  <div class="wrap pair" style="margin-top:clamp(64px,8vw,120px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
+    <div class="ph"><img src="img/balcony-room.jpg" alt="Twin room with full-height glass doors open onto a timber balcony among birch trees" loading="lazy"></div>
+    <div>
+      <h3 style="font-size:clamp(32px,3.6vw,48px)" data-t="balcH">A balcony for every room</h3>
+      <p data-t="balcP">The building steps back floor by floor, so each room gets its own outdoor space among the birches.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bk" id="breakfast" aria-labelledby="b-h">
+  <img src="img/dining.jpg" alt="Long dining room with antler chandeliers, leather chairs, wooden tables and tall windows" loading="lazy">
+  <div class="shade"></div>
+  <div class="wrap pad">
+    <div>
+      <p class="kick" data-t="bkKick">The pride of the house</p>
+      <h2 id="b-h" data-t="bkH">Breakfast in the long room</h2>
+      <p data-t="bkP">A generous buffet under antler chandeliers, with the mountains at the windows. Guests rank it among the best parts of their stay.</p>
+      <a class="link bklink" href="#signature" data-t="bkMore">See the breakfast</a>
+    </div>
+  </div>
+</section>
+<section class="sig sec pad" id="signature" aria-labelledby="sg-h">
+  <div class="wrap">
+    <div class="sighead">
+      <div>
+        <h2 id="sg-h" data-t="sgH">A breakfast worth waking up for</h2>
+        <p class="lede" data-t="sgP">Breakfast is what the team at Lens is proudest of. Every morning the long table fills with Georgian farm cheeses, walnut dishes, khachapuri from the oven, warm pastries and fresh fruit, and guests keep naming it the best part of their stay.</p>
+      </div>
+      <div class="badge">
+        <b data-t="sgBadge">Exceptional</b>
+        <span data-t="sgBadgeL">breakfast, as rated by Booking.com guests</span>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure class="m1"><div class="ph"><img src="img/breakfast.jpg" alt="Georgian farm cheeses and a traditional walnut platter on the breakfast buffet" loading="lazy"></div><figcaption data-t="m1">Farm cheeses and a traditional walnut platter</figcaption></figure>
+      <figure class="m2"><div class="ph"><img src="img/bk-khachapuri.jpg" alt="Fresh khachapuri pastries under a warming lamp, with eggs and oatmeal" loading="lazy"></div><figcaption data-t="m2">Khachapuri, warm from the oven</figcaption></figure>
+      <figure class="m3"><div class="ph"><img src="img/bk-pastries.jpg" alt="Tiers of muffins, cakes and croissants beside fresh carrots, melon and hazelnuts" loading="lazy"></div><figcaption data-t="m3">Homemade muffins, cakes and croissants</figcaption></figure>
+      <figure class="m4"><div class="ph"><img src="img/bk-buffet.jpg" alt="Breakfast buffet with juices, pastries and watermelon in the dining room" loading="lazy"></div><figcaption data-t="m4">Fresh juice and fruit, set out in the dining room</figcaption></figure>
+    </div>
+    <div class="menu">
+      <div><h3 data-t="c1h">From the farm</h3><p data-t="c1p">Georgian farm cheeses, eggs, yoghurt and seasonal vegetables.</p></div>
+      <div><h3 data-t="c2h">Georgian classics</h3><p data-t="c2p">Khachapuri, walnut platters, pkhali and aubergine rolls with walnut.</p></div>
+      <div><h3 data-t="c3h">From the oven</h3><p data-t="c3p">Muffins, cakes, croissants and pastries baked for the morning.</p></div>
+      <div><h3 data-t="c4h">Your way</h3><p data-t="c4p">Vegetarian choices every day, and breakfast packed to go for early hikes.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec pad" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="scores">
+      <div>
+        <h2 id="g-h" data-t="gH">Rated wonderful</h2>
+        <div class="bigscore" aria-label="9.3 out of 10">9.3</div>
+        <p class="note" data-t="gNote">Average of 254 reviews on Booking.com, December 2026.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="said">
+      <div><h3 data-t="s1h">The view at breakfast</h3><p data-t="s1p">Guests mention the mountains filling the dining room windows.</p></div>
+      <div><h3 data-t="s2h">New and immaculate</h3><p data-t="s2p">A newly opened house, kept spotless.</p></div>
+      <div><h3 data-t="s3h">Staff who go further</h3><p data-t="s3p">Reviewers thank team members by name.</p></div>
+      <div><h3 data-t="s4h">Balconies for any weather</h3><p data-t="s4p">Wide enough to sit out and watch the snow.</p></div>
+    </div>
+    <p class="note" data-t="sum">Summarised from guest reviews, not quoted.</p>
+  </div>
+</section>
+
+<section class="area" id="area" aria-labelledby="a-h">
+  <img src="img/valley.jpg" alt="Stepantsminda in its green valley, with Gergeti Trinity Church on the ridge above" loading="lazy">
+  <div class="shade"></div>
+  <div class="wrap pad">
+    <h2 id="a-h" data-t="areaH">Stepantsminda, on your doorstep</h2>
+    <p data-t="areaP">The town sits in the Greater Caucasus, about three hours north of Tbilisi on the Georgian Military Road. Gergeti Trinity Church watches from the ridge.</p>
+    <div class="dist" id="dist"></div>
+  </div>
+</section>
+
+<section class="svc sec pad" id="stay" aria-labelledby="s-h">
+  <div class="wrap">
+    <h2 id="s-h" data-t="svcH">Looked after, at any hour</h2>
+    <div class="grid" id="svc"></div>
+    <div class="stay">
+      <div>
+        <h3 data-t="findH">Find us</h3>
+        <p class="addr" data-th="addr">3 Gorgasali Street<br>Stepantsminda 4700, Georgia</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Lens+Design+Hotel+Stepantsminda" data-t="maps">Open in Google Maps</a>
+      </div>
+      <div class="rules">
+        <div><span data-t="r1l">Check-in</span><b data-t="r1v">From 15:00</b></div>
+        <div><span data-t="r2l">Check-out</span><b data-t="r2v">Until 12:00</b></div>
+        <div><span data-t="r3l">Children</span><b data-t="r3v">All ages welcome</b></div>
+        <div><span data-t="r4l">Pets</span><b data-t="r4v">Not allowed</b></div>
+        <div><span data-t="r5l">Payment</span><b data-t="r5v">Card or cash</b></div>
+        <div><span data-t="r6l">Parking</span><b data-t="r6v">Free, on site</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final sec pad" aria-labelledby="f-h">
+  <div class="wrap">
+    <h2 id="f-h" data-t="finH">Reserve your view of Kazbek</h2>
+    <p data-t="finP">See live prices and availability for every room type.</p>
+    <a class="btn snow" href="https://www.booking.com/hotel/ge/lens-design.html" data-t="finB">Reserve on Booking.com</a>
+  </div>
+</section>
+
+<footer class="pad">
+  <div class="wrap">
+    <p data-t="ft1">Lens Design Hotel, Stepantsminda, Georgia</p>
+    <p data-t="ft2">Demo concept, not the hotel's official site. Photos and details from the hotel's public Booking.com listing.</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <span data-th="mbar"><b>9.3</b> from 254 reviews</span>
+  <a class="btn solid" href="https://www.booking.com/hotel/ge/lens-design.html" data-t="reserve">Reserve</a>
+</div>
+
+<script>
+{
+const T={
+en:{bkKick:"The pride of the house",bkMore:"See the breakfast",sgH:"A breakfast worth waking up for",sgP:"Breakfast is what the team at Lens is proudest of. Every morning the long table fills with Georgian farm cheeses, walnut dishes, khachapuri from the oven, warm pastries and fresh fruit, and guests keep naming it the best part of their stay.",sgBadge:"Exceptional",sgBadgeL:"breakfast, as rated by Booking.com guests",m1:"Farm cheeses and a traditional walnut platter",m2:"Khachapuri, warm from the oven",m3:"Homemade muffins, cakes and croissants",m4:"Fresh juice and fruit, set out in the dining room",c1h:"From the farm",c1p:"Georgian farm cheeses, eggs, yoghurt and seasonal vegetables.",c2h:"Georgian classics",c2p:"Khachapuri, walnut platters, pkhali and aubergine rolls with walnut.",c3h:"From the oven",c3p:"Muffins, cakes, croissants and pastries baked for the morning.",c4h:"Your way",c4p:"Vegetarian choices every day, and breakfast packed to go for early hikes.",demo:"Demo concept by an independent studio, not the hotel's official site.",nHouse:"The house",nRooms:"Rooms",nBk:"Breakfast",nArea:"The area",nStay:"Your stay",reserve:"Reserve",wm:"Design Hotel, Kazbegi",
+h1:"Face to face<br>with Kazbek",heroP:"A new design hotel at the top of Stepantsminda. Timber balconies, quiet rooms and the Caucasus at the window.",check:"Check availability",seeRooms:"See the rooms",f1:"254 guest reviews",f2:"for location",f3:"for staff",
+introH:"A house of timber, stone and glass at the edge of the Caucasus",introP:"Lens rises in terraces on Gorgasali Street, so every floor steps back to give its rooms a balcony and a clear line to the mountains. Inside, reclaimed wood, dark stone and leather keep the warmth in when the weather turns.",
+capLounge:"The lounge, under a chandelier made from mountain branches.",madeH:"Made from the mountain",madeP:"Reclaimed timber at reception, antler and branch chandeliers, cognac leather and warm oak floors. A lodge feeling, finished with a designer's restraint.",
+roomsH:"Rooms that open onto the view",roomsP:"Floor-to-ceiling glass, a private balcony and the valley straight ahead. Every room has a private bathroom, a work desk, a minibar, a kettle, bathrobes and slippers, and is soundproofed for deep mountain sleep.",rnote:"Prices and availability are live on Booking.com.",prices:"See prices",
+bathH:"Stone, wood and hot water",bathP:"Bathrooms in dark stone and slatted timber, with live-edge wooden counters and black basins. Balconies wide enough to sit out with a coffee and watch the clouds move off the peaks.",balcH:"A balcony for every room",balcP:"The building steps back floor by floor, so each room gets its own outdoor space among the birches.",
+bkH:"Breakfast in the long room",bkP:"A generous buffet under antler chandeliers, with the mountains at the windows. Guests rank it among the best parts of their stay.",bk1:"Georgian farm cheeses",bk2:"Traditional walnut platters",bk3:"Fresh pastries",bk4:"Packed to go for early hikes",
+gH:"Rated wonderful",gNote:"Average of 254 reviews on Booking.com, December 2026.",s1h:"The view at breakfast",s1p:"Guests mention the mountains filling the dining room windows.",s2h:"New and immaculate",s2p:"A newly opened house, kept spotless.",s3h:"Staff who go further",s3p:"Reviewers thank team members by name.",s4h:"Balconies for any weather",s4p:"Wide enough to sit out and watch the snow.",sum:"Summarised from guest reviews, not quoted.",
+areaH:"Stepantsminda, on your doorstep",areaP:"The town sits in the Greater Caucasus, about three hours north of Tbilisi on the Georgian Military Road. Gergeti Trinity Church watches from the ridge.",
+svcH:"Looked after, at any hour",findH:"Find us",addr:"3 Gorgasali Street<br>Stepantsminda 4700, Georgia",maps:"Open in Google Maps",
+r1l:"Check-in",r1v:"From 15:00",r2l:"Check-out",r2v:"Until 12:00",r3l:"Children",r3v:"All ages welcome",r4l:"Pets",r4v:"Not allowed",r5l:"Payment",r5v:"Card or cash",r6l:"Parking",r6v:"Free, on site",
+finH:"Reserve your view of Kazbek",finP:"See live prices and availability for every room type.",finB:"Reserve on Booking.com",ft1:"Lens Design Hotel, Stepantsminda, Georgia",ft2:"Demo concept, not the hotel's official site. Photos and details from the hotel's public Booking.com listing.",mbar:"<b>9.3</b> from 254 reviews",
+sleeps:n=>`Sleeps ${n}`,
+rooms:[["Suite with Mountain View","Queen bed, sofa beds and a sitting area",3,"Faces the mountains"],["Double Room with Mountain View","Queen bed",2,"Faces the mountains"],["Double or Twin Room with View","Queen bed or two twin beds",2,"Mountain view"],["Superior Family Room","Two queen beds, or a queen and two twins",4,""],["Standard Triple Room","Queen bed and a sofa bed",3,""],["Double or Twin Room","Queen bed",2,""],["Double Room","Queen bed",2,""]],
+cats:["Staff","Location","Comfort","Cleanliness","Value","Wi-Fi","Facilities"],
+svc:[["Front desk, day and night","Open around the clock for late arrivals."],["Room service and bar","Drinks and food brought to your room."],["Garden and terrace","Outdoor seating with the mountains in view."],["Airport shuttle","Arrange it with the hotel when you reserve."],["Free Wi-Fi","Throughout the house, rated 9.3 by guests."],["Family rooms","The Superior Family Room sleeps four."]],
+dist:[["Stepantsminda Museum of History","about 1 km on foot"],["Kazbegi National Park","about 1.1 km on foot"],["Gergeti Trinity Church","about 5 km by road"]]},
+ka:{bkKick:"სასტუმროს სიამაყე",bkMore:"საუზმის ნახვა",sgH:"საუზმე, რომლისთვისაც ღირს ადრე ადგომა",sgP:"საუზმე Lens-ის გუნდის მთავარი სიამაყეა. ყოველ დილით გრძელი მაგიდა ივსება ქართული ფერმერული ყველით, ნიგვზიანი კერძებით, ღუმელიდან ახალგამომცხვარი ხაჭაპურით, თბილი ცომეულითა და ახალი ხილით, სტუმრები კი მას ვიზიტის საუკეთესო ნაწილად ასახელებენ.",sgBadge:"გამორჩეული",sgBadgeL:"საუზმე, Booking.com-ის სტუმრების შეფასებით",m1:"ფერმერული ყველი და ტრადიციული ნიგვზიანი კერძები",m2:"ხაჭაპური, ახალგამომცხვარი",m3:"სახლში გამომცხვარი მაფინები, ნამცხვრები და კრუასანები",m4:"ახალი წვენი და ხილი სასადილო დარბაზში",c1h:"ფერმიდან",c1p:"ქართული ფერმერული ყველი, კვერცხი, მაწონი და სეზონური ბოსტნეული.",c2h:"ქართული კლასიკა",c2p:"ხაჭაპური, ნიგვზიანი კერძები, ფხალი და ბადრიჯანი ნიგვზით.",c3h:"ღუმელიდან",c3p:"მაფინები, ნამცხვრები, კრუასანები და ცომეული, დილისთვის გამომცხვარი.",c4h:"თქვენი გემოვნებით",c4p:"ვეგეტარიანული არჩევანი ყოველდღე და თან წასაღები საუზმე ადრეული ლაშქრობისთვის.",demo:"სადემონსტრაციო კონცეფცია დამოუკიდებელი სტუდიისგან. ეს არ არის სასტუმროს ოფიციალური საიტი.",nHouse:"სასტუმრო",nRooms:"ნომრები",nBk:"საუზმე",nArea:"გარემო",nStay:"დეტალები",reserve:"დაჯავშნა",wm:"დიზაინ სასტუმრო, ყაზბეგი",
+h1:"პირისპირ<br>ყაზბეგთან",heroP:"ახალი დიზაინ სასტუმრო სტეფანწმინდის ზედა ნაწილში. ხის აივნები, მშვიდი ნომრები და კავკასიონი ფანჯრიდან.",check:"თავისუფალი ნომრები",seeRooms:"ნომრების ნახვა",f1:"სტუმრის 254 შეფასება",f2:"მდებარეობა",f3:"პერსონალი",
+introH:"ხის, ქვისა და მინის სახლი კავკასიონის კალთაზე",introP:"Lens გორგასლის ქუჩაზე ტერასებად ადის: ყოველი სართული ოდნავ უკან იხევს, ასე რომ თითოეულ ნომერს აქვს აივანი და მთების ღია ხედი. შიგნით ძველი ხე, მუქი ქვა და ტყავი სითბოს ინარჩუნებს, როცა ამინდი იცვლება.",
+capLounge:"ლაუნჯი, მთის ტოტებისგან დამზადებული ჭაღის ქვეშ.",madeH:"მთისგან შექმნილი",madeP:"ძველი ხის მისაღები, რქისა და ტოტების ჭაღები, კონიაკისფერი ტყავი და თბილი მუხის იატაკი. მთის სახლის განცდა, დიზაინერის ზომიერებით.",
+roomsH:"ნომრები, რომლებიც ხედზე იხსნება",roomsP:"იატაკიდან ჭერამდე მინა, საკუთარი აივანი და ხეობა პირდაპირ თქვენ წინ. ყველა ნომერში არის აბაზანა, სამუშაო მაგიდა, მინიბარი, ჩაიდანი, ხალათი და ჩუსტები, ხმის იზოლაცია კი მთის ღრმა ძილს უზრუნველყოფს.",rnote:"ფასები და თავისუფალი ნომრები Booking.com-ზეა.",prices:"ფასების ნახვა",
+bathH:"ქვა, ხე და ცხელი წყალი",bathP:"აბაზანები მუქი ქვითა და ხის ფიცრებით, ბუნებრივი ხის დახლითა და შავი ნიჟარებით. აივნები საკმარისად ფართოა, რომ ყავით დასხდეთ და უყუროთ, როგორ შორდება ღრუბლები მწვერვალებს.",balcH:"აივანი ყველა ნომერში",balcP:"შენობა სართულ-სართულ უკან იხევს, ამიტომ ყველა ნომერს არყის ხეებს შორის საკუთარი ღია სივრცე აქვს.",
+bkH:"საუზმე გრძელ დარბაზში",bkP:"უხვი შვედური მაგიდა რქის ჭაღების ქვეშ, ფანჯრებში კი მთები. სტუმრები მას ვიზიტის ერთ-ერთ საუკეთესო ნაწილად მიიჩნევენ.",bk1:"ქართული ფერმერული ყველი",bk2:"ტრადიციული ნიგვზიანი კერძები",bk3:"ახალი ცომეული",bk4:"თან წასაღები საუზმე ადრეული ლაშქრობისთვის",
+gH:"შესანიშნავი შეფასება",gNote:"Booking.com-ის 254 შეფასების საშუალო, 2026 წლის დეკემბერი.",s1h:"ხედი საუზმისას",s1p:"სტუმრები ახსენებენ მთებს სასადილოს ფანჯრებში.",s2h:"ახალი და უნაკლო",s2p:"ახლად გახსნილი სასტუმრო, სრული სისუფთავით.",s3h:"ყურადღებიანი პერსონალი",s3p:"სტუმრები გუნდის წევრებს სახელით მადლობას უხდიან.",s4h:"აივნები ნებისმიერი ამინდისთვის",s4p:"საკმარისად ფართო, რომ დასხდეთ და თოვლს უყუროთ.",sum:"სტუმრების შეფასებების შეჯამება და არა ციტატა.",
+areaH:"სტეფანწმინდა თქვენს კართან",areaP:"დაბა დიდ კავკასიონზე მდებარეობს, თბილისიდან ჩრდილოეთით დაახლოებით სამ საათში, საქართველოს სამხედრო გზაზე. ქედიდან გერგეტის სამება გადმოჰყურებს.",
+svcH:"ზრუნვა ნებისმიერ დროს",findH:"როგორ მოგვაგნოთ",addr:"გორგასლის ქუჩა 3<br>სტეფანწმინდა 4700, საქართველო",maps:"Google Maps-ში გახსნა",
+r1l:"შესვლა",r1v:"15:00-დან",r2l:"გასვლა",r2v:"12:00-მდე",r3l:"ბავშვები",r3v:"ნებისმიერი ასაკის",r4l:"შინაური ცხოველები",r4v:"არ დაიშვება",r5l:"გადახდა",r5v:"ბარათით ან ნაღდით",r6l:"პარკინგი",r6v:"უფასო, ადგილზე",
+finH:"დაჯავშნეთ ხედი ყაზბეგზე",finP:"ნახეთ ყველა ტიპის ნომრის ფასი და ხელმისაწვდომობა.",finB:"დაჯავშნა Booking.com-ზე",ft1:"Lens Design Hotel, სტეფანწმინდა, საქართველო",ft2:"სადემონსტრაციო კონცეფცია, არ არის სასტუმროს ოფიციალური საიტი. ფოტოები და დეტალები აღებულია სასტუმროს საჯარო Booking.com გვერდიდან.",mbar:"<b>9.3</b> 254 შეფასებიდან",
+sleeps:n=>`${n} სტუმრამდე`,
+rooms:[["ლუქსი მთის ხედით","ორადგილიანი საწოლი, გასაშლელი დივნები და დასასვენებელი ზონა",3,"მთების ხედით"],["ორადგილიანი ნომერი მთის ხედით","ორადგილიანი საწოლი",2,"მთების ხედით"],["ორადგილიანი ან ტყუპი ნომერი ხედით","ორადგილიანი ან ორი ერთადგილიანი საწოლი",2,"ხედი მთებზე"],["გაუმჯობესებული საოჯახო ნომერი","ორი ორადგილიანი საწოლი, ან ერთი ორადგილიანი და ორი ერთადგილიანი",4,""],["სტანდარტული სამადგილიანი ნომერი","ორადგილიანი საწოლი და გასაშლელი დივანი",3,""],["ორადგილიანი ან ტყუპი ნომერი","ორადგილიანი საწოლი",2,""],["ორადგილიანი ნომერი","ორადგილიანი საწოლი",2,""]],
+cats:["პერსონალი","მდებარეობა","კომფორტი","სისუფთავე","ფასი და ხარისხი","Wi-Fi","კეთილმოწყობა"],
+svc:[["მისაღები დღე და ღამე","24 საათი ღიაა გვიან ჩამოსულთათვის."],["ოთახის სერვისი და ბარი","სასმელი და საჭმელი პირდაპირ ნომერში."],["ბაღი და ტერასა","ღია სივრცე მთების ხედით."],["აეროპორტის ტრანსფერი","შეუთანხმეთ სასტუმროს დაჯავშნისას."],["უფასო Wi-Fi","მთელ სასტუმროში, სტუმრების შეფასებით 9.3."],["საოჯახო ნომრები","გაუმჯობესებულ საოჯახო ნომერში ოთხი სტუმარი ეტევა."]],
+dist:[["სტეფანწმინდის ისტორიის მუზეუმი","დაახლოებით 1 კმ ფეხით"],["ყაზბეგის ეროვნული პარკი","დაახლოებით 1.1 კმ ფეხით"],["გერგეტის სამების ეკლესია","დაახლოებით 5 კმ გზით"]]},
+ru:{bkKick:"Гордость отеля",bkMore:"Смотреть завтрак",sgH:"Завтрак, ради которого стоит проснуться",sgP:"Завтрак — главная гордость команды Lens. Каждое утро длинный стол наполняется грузинскими фермерскими сырами, блюдами с орехами, хачапури из печи, тёплой выпечкой и свежими фруктами, а гости называют его лучшей частью поездки.",sgBadge:"Исключительный",sgBadgeL:"завтрак по оценкам гостей Booking.com",m1:"Фермерские сыры и традиционное блюдо с орехами",m2:"Хачапури прямо из печи",m3:"Домашние маффины, пироги и круассаны",m4:"Свежие соки и фрукты в ресторане",c1h:"С фермы",c1p:"Грузинские фермерские сыры, яйца, мацони и сезонные овощи.",c2h:"Грузинская классика",c2p:"Хачапури, блюда с орехами, пхали и рулетики из баклажанов с орехами.",c3h:"Из печи",c3p:"Маффины, пироги, круассаны и выпечка к утру.",c4h:"На ваш вкус",c4p:"Вегетарианские блюда каждый день и завтрак с собой для ранних походов.",demo:"Демо-концепция независимой студии, не официальный сайт отеля.",nHouse:"Отель",nRooms:"Номера",nBk:"Завтрак",nArea:"Окрестности",nStay:"Детали",reserve:"Забронировать",wm:"Дизайн-отель, Казбеги",
+h1:"Лицом к лицу<br>с Казбеком",heroP:"Новый дизайн-отель в верхней части Степанцминды. Деревянные балконы, тихие номера и Кавказ за окном.",check:"Проверить наличие",seeRooms:"Смотреть номера",f1:"254 отзыва гостей",f2:"за расположение",f3:"за персонал",
+introH:"Дом из дерева, камня и стекла у подножия Кавказа",introP:"Lens поднимается террасами на улице Горгасали: каждый этаж отступает назад, и у каждого номера есть балкон и открытый вид на горы. Внутри старое дерево, тёмный камень и кожа хранят тепло, когда меняется погода.",
+capLounge:"Лаунж под люстрой из горных ветвей.",madeH:"Создано из гор",madeP:"Старое дерево на ресепшене, люстры из рогов и ветвей, кожа цвета коньяка и тёплый дубовый пол. Атмосфера горного шале со сдержанностью дизайнера.",
+roomsH:"Номера с видом",roomsP:"Стекло от пола до потолка, собственный балкон и долина прямо перед вами. В каждом номере есть ванная, рабочий стол, мини-бар, чайник, халаты и тапочки, а шумоизоляция подарит крепкий горный сон.",rnote:"Актуальные цены и наличие на Booking.com.",prices:"Смотреть цены",
+bathH:"Камень, дерево и горячая вода",bathP:"Ванные из тёмного камня и деревянных реек, со столешницами из цельного дерева и чёрными раковинами. Балконы достаточно просторны, чтобы выпить кофе и смотреть, как облака сходят с вершин.",balcH:"Балкон в каждом номере",balcP:"Здание отступает этаж за этажом, поэтому у каждого номера есть свой уголок на воздухе среди берёз.",
+bkH:"Завтрак в длинном зале",bkP:"Щедрый шведский стол под люстрами из рогов, за окнами горы. Гости называют его одной из лучших частей поездки.",bk1:"Грузинские фермерские сыры",bk2:"Традиционные блюда с орехами",bk3:"Свежая выпечка",bk4:"Завтрак с собой для ранних походов",
+gH:"Оценка «превосходно»",gNote:"Средняя оценка по 254 отзывам на Booking.com, декабрь 2026.",s1h:"Вид за завтраком",s1p:"Гости вспоминают горы в окнах ресторана.",s2h:"Новый и безупречный",s2p:"Недавно открытый отель, где всё сияет чистотой.",s3h:"Внимательный персонал",s3p:"Гости благодарят сотрудников по именам.",s4h:"Балконы для любой погоды",s4p:"Достаточно просторные, чтобы сидеть и смотреть на снег.",sum:"Пересказ отзывов гостей, не цитаты.",
+areaH:"Степанцминда у вашего порога",areaP:"Городок лежит в Большом Кавказе, примерно в трёх часах к северу от Тбилиси по Военно-Грузинской дороге. С хребта на него смотрит церковь Гергети Цминда Самеба.",
+svcH:"Забота в любое время",findH:"Как нас найти",addr:"ул. Горгасали, 3<br>Степанцминда 4700, Грузия",maps:"Открыть в Google Maps",
+r1l:"Заезд",r1v:"с 15:00",r2l:"Выезд",r2v:"до 12:00",r3l:"Дети",r3v:"Любого возраста",r4l:"Животные",r4v:"Не допускаются",r5l:"Оплата",r5v:"Картой или наличными",r6l:"Парковка",r6v:"Бесплатная, на месте",
+finH:"Забронируйте вид на Казбек",finP:"Актуальные цены и наличие для всех типов номеров.",finB:"Забронировать на Booking.com",ft1:"Lens Design Hotel, Степанцминда, Грузия",ft2:"Демо-концепция, не официальный сайт отеля. Фото и данные со страницы отеля на Booking.com.",mbar:"<b>9.3</b> по 254 отзывам",
+sleeps:n=>`до ${n} гостей`,
+rooms:[["Люкс с видом на горы","Большая кровать, диваны-кровати и гостиная зона",3,"Окна на горы"],["Двухместный номер с видом на горы","Большая кровать",2,"Окна на горы"],["Двухместный номер с видом","Одна большая или две односпальные кровати",2,"Вид на горы"],["Улучшенный семейный номер","Две большие кровати или одна большая и две односпальные",4,""],["Стандартный трёхместный номер","Большая кровать и диван-кровать",3,""],["Двухместный номер с одной или двумя кроватями","Большая кровать",2,""],["Двухместный номер","Большая кровать",2,""]],
+cats:["Персонал","Расположение","Комфорт","Чистота","Цена и качество","Wi-Fi","Удобства"],
+svc:[["Ресепшен днём и ночью","Работает круглосуточно для поздних гостей."],["Обслуживание номеров и бар","Напитки и еда прямо в номер."],["Сад и терраса","Места на воздухе с видом на горы."],["Трансфер из аэропорта","Договоритесь с отелем при бронировании."],["Бесплатный Wi-Fi","По всему отелю, оценка гостей 9.3."],["Семейные номера","Улучшенный семейный номер вмещает четырёх гостей."]],
+dist:[["Исторический музей Степанцминды","около 1 км пешком"],["Казбегский национальный парк","около 1,1 км пешком"],["Церковь Гергети Цминда Самеба","около 5 км по дороге"]]}
+};
+const scores=[9.7,9.7,9.6,9.5,9.4,9.3,9.2];
+const $=id=>document.getElementById(id);
+function apply(l){
+  const d=T[l]||T.en;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.textContent=v});
+  document.querySelectorAll('[data-th]').forEach(e=>{const v=d[e.dataset.th];if(v!=null)e.innerHTML=v});
+  $('rlist').innerHTML=d.rooms.map(([n,b,g,v])=>`<div class="room"><h3>${n}</h3><p class="b">${b}</p><p class="g">${d.sleeps(g)}</p><span class="v">${v}</span></div>`).join('');
+  $('cats').innerHTML=d.cats.map((k,i)=>`<div><b>${scores[i]}</b><span>${k}</span></div>`).join('');
+  $('svc').innerHTML=d.svc.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+  $('dist').innerHTML=d.dist.map(([n,x])=>`<div><b>${n}</b><span>${x}</span></div>`).join('');
+  document.querySelectorAll('.lmenu button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===l));
+  $('lcode').textContent={en:'EN',ka:'ქარ',ru:'РУС'}[l]||'EN';
+  try{localStorage.setItem('lens-lang',l)}catch(e){}
+}
+const lcur=$('lcur'),lmenu=$('lmenu');
+const openM=o=>{lmenu.hidden=!o;lcur.setAttribute('aria-expanded',o);if(o)(lmenu.querySelector('[aria-checked=true]')||lmenu.querySelector('button')).focus()};
+lcur.addEventListener('click',e=>{e.stopPropagation();openM(lmenu.hidden)});
+lmenu.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.l);openM(false);lcur.focus()}));
+document.addEventListener('click',e=>{if(!lmenu.hidden&&!$('lang').contains(e.target))openM(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lmenu.hidden){openM(false);lcur.focus()}});
+let start='en';try{start=localStorage.getItem('lens-lang')||'en'}catch(e){}
+apply(start);
+
+const hdr=$('hdr');
+const io=new IntersectionObserver(([e])=>hdr.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-90px 0px 0px 0px'});
+io.observe($('top'));
+}
+</script>
+</body>
+</html>
